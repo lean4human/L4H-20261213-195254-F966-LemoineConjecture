@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "3fd4432ca8b7d88281fbefe6b8ae6465b2f3d4f3f71d7a84071f1e04a1cd40fe",
       "source": {
-        "revision": "1415971dc2518cd3a22cdf3a499d0a310e05d54d",
+        "revision": "8c1a677d152e4e10a11bcd963ccba6a87579d2bd",
         "path": "README.md",
-        "sha256": "b144b0c40f7d870181a558c7183c42dd0240865059afc4564d7b9d496bd1089f",
+        "sha256": "cc736e89a7c0fcd10b175e2b8682e20026c14ddfce53140df2a209e614c0a7ef",
         "authors": [
           "Émile Lemoine"
         ],
