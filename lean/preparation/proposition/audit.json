@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "五未通过严格下界，六未通过奇性。七在两种下界下都合格，且有三加二的两倍这一表示。",
+      "clause": "universal-range",
+      "conclusion": "经过两个前提后必须得到对应 n 的素数表示。要否证这个全称目标，可确证一个满足下界及奇性的 n，并证明它缺少见证。",
+      "definitions": "Odd n 取自然数的通常奇性。英语和中文题面所述的大于五自动排除负整数和零，因而限制到自然数不会损失符合条件的整数。",
+      "dependencies": "下界换写只需自然数中五与六的相邻关系，再用六为偶数排除差异点。固定声明的证明占位和有限计算都没有用在该推导中。",
+      "hypotheses": "冻结稿的 5 < n 与上游 6 < n 在 Odd n 下等价。两下界唯一可能的差异点是六，六为偶数。两个方向都保留 Odd n。",
+      "nonvacuity": "七是一个具备全部前提的具体输入。七加任意自然数的两倍仍满足两个条件，目标量词由此覆盖无限多个输入。",
+      "quantifiers": "英文 every 和中文「每个」都对应 ∀ n : ℕ。两个蕴含把下界和奇性放在全称变量下，见证只在给定这种 n 之后选取。",
+      "scope_and_credit": "现代全称范围由固定 Formal Conjectures 首条声明、MathWorld 开篇和 Juhász 等人第一节支持。Lemoine 一八九四年的第 310 问另有多重表示要求及更早起点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "七的任何素数表示都须令 q 为二。九可令 p 和 q 都为三，所得和为九且两项分别通过素性要求。",
+      "clause": "prime-decomposition",
+      "conclusion": "上游写 p + 2 * q = n，冻结 Lean 写 n = p + 2 * q。互换等号两侧后仍由原来的两个素数见证成立。",
+      "definitions": "Nat.Prime p 与 Nat.Prime q 分别要求两者是素数。右式先取 q 的两倍再加 p，且 p 因总和为奇数而必为奇素数。",
+      "dependencies": "论证复用自然数加法、乘法、素性和等式对称性。题库中用于扩展猜想的 OddPrime 定义没有出现在此存在结论中。",
+      "hypotheses": "该存在结论以 n 大于五并且为奇数为前提。两素数之间没有互异条件，也没有对任一素数附加给定比例的上界。",
+      "nonvacuity": "七与九的直接算式给出实际见证。各算式证明的是其所在输入的存在性，对其他输入仍须独立建立表示或覆盖它们的统一论证。",
+      "quantifiers": "Lean 将 p 与 q 都存在量化在全称 n 的作用域内。两者是可随输入改变的自然数见证，每个合格输入只需找到一对。",
+      "scope_and_credit": "Nauticus 的求和项和 Levy 来信第一段属于历史来源。现代结论取自固定题库首条、MathWorld 和 Juhász 等人的明确表述，差式及 Levy 的附加界另有陈述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若七的第二个素数超过二，它至少是三，而第一个素数至少是二，所得和至少是八。七因此必须允许加倍素数二。",
+      "clause": "witness-domain",
+      "conclusion": "对每个合格的自然数，只须某对自然素数满足相加等式。固定原声明分别检查两者的素性，没有增加互异或奇素数要求。",
+      "definitions": "素数的因子只能是一与自身，且素数至少为二。Mathlib 的 Nat.Prime 二成立，故定义允许把二赋给被加倍的素数。",
+      "dependencies": "只用 Mathlib 的自然数、普通素数和算术。把原文中大于五的整数与正素数转成自然数保留奇偶性、素性和相加等式。",
+      "hypotheses": "量化域包含零。n 的严格下界使零出界，p 与 q 的素性分别排除零和一。允许 p 等于 q 和 q 取二属于见证可选范围。",
+      "nonvacuity": "七由三与二见证，九由三与三见证。这两组值具体显示了允许加倍二和允许相等的两条约定怎样进入目标。",
+      "quantifiers": "中英文假设说明三个变量共用自然数域。冻结 Lean 先全称量化 n，再在前提内存在量化 p 和 q，并允许两个变量赋同一个值。",
+      "scope_and_credit": "允许素数二与两个见证相等都可从固定题库首条的普通素数约束直接读出。第二条扩展才要求四个 OddPrime，且从九起另有两个等式条件。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce0b5c3863c52dec1deaf7e7f31141ec59ba63c900303d91c320bceb29517636",
+  "repository": "lean4human/L4H-20261213-195254-F966-LemoineConjecture",
+  "reviewer_operation": "site-review-88CayY06VqF6JQWgDbd3N4a_dz-BXpVO0D0Fkh6sQRc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "登记条目 1103-020 指向 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b。原件的 Git blob 摘要与登记相同，为 4350b465492eb020794a7fd8f240c36c1c74446f。第 35 至 41 行独立给出现代存在性猜想，正文标为研究开放问题与 AMS 11，证明位置是 sorry。第 43 至 51 行是另一条扩展，从九起要求四个奇素数和两个指数以及三条等式，范围与本题各自明确。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Lemoine.lean#L35-L41\n\nÉmile Lemoine 在 1894 年《数学家中介》第 1 卷第 179 页第 310 问以 E. Lemoine 署名，要求证明或否证其经验陈述。原句为「Tout nombre impair 2n + 1, (n > 1) est, de plusieurs façons, la somme d’un nombre premier et du double d’un nombre premier.」按原刊字面，参数取二便给出五，而一个素数加某个素数的两倍至少是六。即使把起点改到七，七也仅有三加二的两倍这一种表示。冻结稿将第 310 问归为历史先例，另以现代来源支撑从七起、至少一种表示的题面。1895 年第 2 卷第 88 页对第 310 问的答复是 Catalan 对 Lagrange 另一经验命题的类比。https://books.google.com/books?id=xMM_AQAAIAAJ&pg=PA179\n\n1896 年《数学家中介》第 3 卷第 151 至 152 页第 857 问的署名是 Nauticus。第 I 项重述求和形式，脚注 1 回指第 310 问。第 II 项询问素数减两倍素数，第 III 项询问两倍素数减素数。Hyman Levy 在《The Mathematical Gazette》第 47 卷第 361 期第 274 页署名，来信日期为 1963 年 3 月 30 日。第一段以任意奇数和双倍素数加素数陈述相关猜想，未明写从七开始。下一段另问未加倍素数能否选在一至被表示数的三分之一之间。该界是对见证的附加要求。两项差式和附加界各自提出另一项命题。https://books.google.com/books?id=QMQ_AQAAIAAJ&pg=PA151 https://doi.org/10.2307/3613447\n\nMathWorld 的开篇和页面完整署名支持当前引文及现代范围。Juhász、Bartalos、Magyar、Farkas 的 2023 年 3 月 31 日 arXiv 第一版第 1 节印刷第 2 页明确陈述同一现代猜想，摘要与表 2 报告系数一和二的检验达到约十的十三次方。该有限区间不足以覆盖全称量词。素数的加法表示支持数论标签，原声明的研究开放类别、文献中的猜想表述和历史沿革支持猜想及经典名题标签。https://mathworld.wolfram.com/LevysConjecture.html https://arxiv.org/pdf/2304.00024v1#page=2\n\nAgama 与 Gensel 于 2026 年 4 月 19 日提交的第十六版定理 5.4 只陈述充分大的奇数，第 6 节说明未给出可把剩余区间与有限计算接上的显式界。第六版定理 3.11 曾陈述从七起的全范围，但其推导依赖引理 3.9，该引理在关键存在性步骤两次留下「Lemma ??」并明说条件尚须重建。更早的全范围声称缺少相应论证，现存引文均无完整解答角色。所审材料未建立冻结命题或其否定。https://arxiv.org/pdf/1709.05335v6#page=6 https://arxiv.org/html/1709.05335v16#S5.Thmtheorem4\n\n管理回读是修订三，英文原字段、英文译文和英文预览与冻结英文一致。中译题名、来源、题面和假设与冻结中文一致。冻结与管理各自的中英文题面及假设用指定 KaTeX 0.19.1 严格模式成功解析，逐式核对了大于五、等式、自然数域、素数变量和二。公开陈述的证明与否证均以同一冻结文件的全称范围为准。",
+  "source_digest": "cc736e89a7c0fcd10b175e2b8682e20026c14ddfce53140df2a209e614c0a7ef",
+  "target_id": "proposition"
+}

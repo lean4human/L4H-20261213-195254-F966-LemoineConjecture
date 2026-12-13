@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every odd integer $n>5$",
+      "id": "universal-range",
+      "lean_fragment": "∀ n : ℕ, 5 < n → Odd n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "written as $n=p+2q$ for two primes $p$ and $q$?",
+      "id": "prime-decomposition",
+      "lean_fragment": "∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + 2 * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "取 $n,p,q\\in\\mathbb{N}$。素数 $p$ 和 $q$ 可以相等，$q$ 可以是 $2$。",
+      "id": "witness-domain",
+      "lean_fragment": "∀ n : ℕ, 5 < n → Odd n →\n  ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + 2 * q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c1a677d152e4e10a11bcd963ccba6a87579d2bd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives contributors an exact target for a Lean proof or disproof. A proof must establish a representation for each admissible odd integer. A disproof can establish that an admissible odd integer has no such representation.",
+      "credit": "Émile Lemoine posed a multiple-representation antecedent in 1894. Nauticus restated the sum form in 1896 and cited Lemoine. Hyman Levy published a related conjecture in 1963. Eric W. Weisstein and contributor Daniel Dudley recorded the modern statement in MathWorld, and the Formal Conjectures Authors stated it in Lean. Zsófia Juhász, Máté Bartalos, Péter Magyar, and Gábor Farkas reported a finite computational check.",
+      "motivation": "This conjecture asks whether every odd integer from seven onward is the sum of a prime and twice a prime. It is a basic question about which integers can be represented using primes.",
+      "statement": "Can every odd integer $n>5$ be written as $n=p+2q$ for two primes $p$ and $q$?",
+      "title": "Lemoine’s Conjecture"
+    },
+    "zh": {
+      "contribution": "冻结的命题为 Lean 证明与否证提供了确切目标。证明须为每个合格的奇数建立所需表示。否证可以指出一个合格的奇数，并证明它没有这种表示。",
+      "credit": "Émile Lemoine 于一八九四年提出要求多种表示的早期问题。Nauticus 于一八九六年重述求和形式并回引 Lemoine。Hyman Levy 于一九六三年发表相关猜想。Eric W. Weisstein 与供稿者 Daniel Dudley 在 MathWorld 记载了现代陈述，Formal Conjectures 作者将它写成 Lean 声明。Zsófia Juhász、Máté Bartalos、Péter Magyar 和 Gábor Farkas 报告了有限范围的计算检验。",
+      "motivation": "这项猜想问从七开始的每个奇数能否写成一个素数与某个素数的两倍之和。它是加法数论中关于用素数表示整数的基本问题。",
+      "statement": "每个大于 $5$ 的奇数 $n$ 是否都能写成 $n=p+2q$，其中 $p$ 和 $q$ 都是素数？",
+      "title": "Lemoine 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-195254-F966-LemoineConjecture",
+  "review_scope": {
+    "boundary_cases": "五被下界排除，六被奇性排除。七可取第一素数为三、第二素数为二。任何更大的第二个素数会使和至少为八，因此这对见证在七处唯一。九可用同一个素数三作两个见证。",
+    "correspondence": {
+      "conclusion": "两份 Lean 声明都在确定被表示数后存在量化素数见证。冻结目标把等式两边交换。任一方向应用等式对称性即可沿用另一份陈述的同一对见证。",
+      "correspondence": "任给满足冻结条件的 n，由奇偶性可用固定原声明的下界，照用两素数并反转等式即可。反向由原声明下界直接得到冻结下界，再照用两素数并反转等式。两个方向的量词、可用见证和可用反例范围一致。",
+      "definitions": "Odd n 表示 n 可写成二的倍数加一。Nat.Prime 要求自然数是素数。乘二只作用于第二个见证。两个见证可相等，第二个见证可以是唯一的偶素数二。",
+      "hypotheses": "固定上游命题用 6 < n，冻结稿用 5 < n，二者都要求 Odd n。若奇数大于五，唯一可能使它未大于六的自然数是六，而六为偶数。若自然数大于六，它必然大于五。",
+      "reviewer": "site-review-88CayY06VqF6JQWgDbd3N4a_dz-BXpVO0D0Fkh6sQRc",
+      "scope": "本站审核的闭合命题覆盖从七起全部奇数，证明时逐个取得见证，否证时可给出任一合格奇数并排除全部素数对。固定题库第 43 至 51 行另问从九起的扩展。1894 年的多重表示、1896 年的两个差式与 Levy 的较小素数上界各有独立范围。",
+      "source_statement": "MathWorld 开篇明确说每个至少为七的奇数都是一个素数加某个素数的两倍。Juhász 等人的 arXiv 第一版第一节以大于五表述同一命题。固定题库第 35 至 41 行是该声明的 Lean 原件。https://mathworld.wolfram.com/LevysConjecture.html"
+    },
+    "dependencies": "冻结文件只导入 Mathlib，目标使用自然数、奇性、素性与基础算术。闭合命题由全称、蕴含、存在、合取和等式组成。等价性依据自然数的离散序、奇偶性和等式对称性。",
+    "domains": "所有变量在自然数中。原题中的整数受大于五约束，素数为正整数，因此三者都可无损放到自然数中。计入自然数的零不满足被表示数的下界，也不满足见证的素数条件。",
+    "nonvacuity": "七是满足两个前提的首个整数，且具有见证。每个自然数 k 所给的七加二倍 k 也都进入全称范围。有限算例只检验它们各自的输入。",
+    "preparer": "site-publication-8c1a677d152e4e10a11bcd963ccba6a87579d2bd",
+    "reviewer": "site-review-88CayY06VqF6JQWgDbd3N4a_dz-BXpVO0D0Fkh6sQRc",
+    "source_sha256": "cc736e89a7c0fcd10b175e2b8682e20026c14ddfce53140df2a209e614c0a7ef",
+    "target_digest": "3fd4432ca8b7d88281fbefe6b8ae6465b2f3d4f3f71d7a84071f1e04a1cd40fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Émile Lemoine"
+    ],
+    "locator": "Lemoine’s Question 310, volume 1, page 179, for historical attribution. The modern existence claim from seven is stated by Juhász and coauthors in Section 1, by MathWorld, and in the fixed Formal Conjectures declaration.",
+    "path": "README.md",
+    "prior_credit": "Émile Lemoine posed the multiple-representation antecedent in 1894. Nauticus restated the sum form in 1896 and cited Lemoine. Hyman Levy published a related conjecture in 1963. Juhász, Bartalos, Magyar, and Farkas reported a finite computational check. The Formal Conjectures Authors recorded the modern statement in Lean.",
+    "revision": "8c1a677d152e4e10a11bcd963ccba6a87579d2bd",
+    "sha256": "cc736e89a7c0fcd10b175e2b8682e20026c14ddfce53140df2a209e614c0a7ef"
+  },
+  "source_digest": "cc736e89a7c0fcd10b175e2b8682e20026c14ddfce53140df2a209e614c0a7ef",
+  "sources": {
+    "README.md": {
+      "sha256": "cc736e89a7c0fcd10b175e2b8682e20026c14ddfce53140df2a209e614c0a7ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 5 < n → Odd n →\n  ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + 2 * q\n)\n",
+    "state": "preparing",
+    "target_digest": "3fd4432ca8b7d88281fbefe6b8ae6465b2f3d4f3f71d7a84071f1e04a1cd40fe"
+  },
+  "target_id": "proposition"
+}
