@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-195254-F966-LemoineConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3fd4432ca8b7d88281fbefe6b8ae6465b2f3d4f3f71d7a84071f1e04a1cd40fe",
+      "source": {
+        "revision": "1415971dc2518cd3a22cdf3a499d0a310e05d54d",
+        "path": "README.md",
+        "sha256": "b144b0c40f7d870181a558c7183c42dd0240865059afc4564d7b9d496bd1089f",
+        "authors": [
+          "Émile Lemoine"
+        ],
+        "locator": "Lemoine’s Question 310, volume 1, page 179, for historical attribution. The modern existence claim from seven is stated by Juhász and coauthors in Section 1, by MathWorld, and in the fixed Formal Conjectures declaration.",
+        "prior_credit": "Émile Lemoine posed the multiple-representation antecedent in 1894. Nauticus restated the sum form in 1896 and cited Lemoine. Hyman Levy published a related conjecture in 1963. Juhász, Bartalos, Magyar, and Farkas reported a finite computational check. The Formal Conjectures Authors recorded the modern statement in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can every odd integer $n>5$ be written as $n=p+2q$ for two primes $p$ and $q$?",
+          "title": "Lemoine’s Conjecture",
+          "value": "A fixed statement makes it possible to verify either a uniform prime representation for every odd integer from seven or a counterexample in that range. The lower bound and permission to double the prime two capture the first admissible integer."
+        },
+        "zh": {
+          "statement": "每个大于 $5$ 的奇数 $n$ 是否都能写成 $n=p+2q$，其中 $p$ 和 $q$ 都是素数？",
+          "title": "Lemoine 猜想",
+          "value": "固定命题可用来验证从 7 起所有奇数均有这样的素数表示，也可用来验证同一范围内的反例。下界和允许加倍素数 2 的条件保留了首个适用整数。"
+        }
+      }
+    }
+  }
 }
