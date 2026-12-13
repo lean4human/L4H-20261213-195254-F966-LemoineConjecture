@@ -1,3 +1,19 @@
+# Lemoine’s Conjecture
+
+## Original statement
+
+Can every odd integer $n>5$ be written as $n=p+2q$ for two primes $p$ and $q$?
+
+## Source or original work
+
+Émile Lemoine’s Question 310 in L’Intermédiaire des mathématiciens (1894) is the historical antecedent. The modern statement here is the one in MathWorld’s Levy’s Conjecture and the fixed Formal Conjectures entry.
+
+## Definitions and assumptions
+
+Take $n,p,q\in\mathbb{N}$. The primes $p$ and $q$ may be equal, and $q$ may be $2$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
